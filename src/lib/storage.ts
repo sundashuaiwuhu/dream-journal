@@ -1,4 +1,4 @@
-import type { DreamEntry } from '@/lib/types'
+import type { DreamEntry, UserQuota } from '@/lib/types'
 
 const ENTRIES_KEY = 'dream-journal:entries'
 const QUOTA_KEY = 'dream-journal:quota'
@@ -36,7 +36,7 @@ export function deleteEntry(id: string): void {
   localStorage.setItem(ENTRIES_KEY, JSON.stringify(entries))
 }
 
-export function getQuota(): { illustrationsUsed: number; illustrationsLimit: number; quotaResetAt: number; plan: 'free' | 'pro' } {
+export function getQuota(): UserQuota {
   if (typeof window === 'undefined') return { illustrationsUsed: 0, illustrationsLimit: 3, quotaResetAt: nextMonthReset(), plan: 'free' }
   const raw = localStorage.getItem(QUOTA_KEY)
   const defaults = { illustrationsUsed: 0, illustrationsLimit: 3, quotaResetAt: nextMonthReset(), plan: 'free' as const }
