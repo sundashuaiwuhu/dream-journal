@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   }
 
   const completion = await openai.chat.completions.create({
-    model: 'gpt-4o',
+    model: 'deepseek/deepseek-chat',
     messages: [
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: dreamText },
